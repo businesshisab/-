@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="appTitle">সেরা বিজনেস হাব | Sera Business Hub</title>
+  <meta name="description" content="সেরা বিজনেস হাব (Sera Business Hub) — ছোট ব্যবসার পণ্য তালিকা, স্টক, বিক্রি, লাভ, বাকি খাতা এবং ব্যবসার হিসাব এক জায়গায় পরিচালনার অনলাইন টুল।">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+  <meta name="author" content="সেরা বিজনেস হাব">
+  <meta name="application-name" content="সেরা বিজনেস হাব">
+  <meta name="keywords" content="সেরা বিজনেস হাব, Sera Business Hub, business hisab, ব্যবসার হিসাব, stock management, inventory management, বাকি খাতা">
+  <link rel="canonical" href="https://businesshisab.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="সেরা বিজনেস হাব">
+  <meta property="og:title" content="সেরা বিজনেস হাব | Sera Business Hub">
+  <meta property="og:description" content="ছোট ব্যবসার পণ্য, স্টক, বিক্রি, লাভ ও বাকি হিসাব পরিচালনার অনলাইন টুল।">
+  <meta property="og:url" content="https://businesshisab.pages.dev/">
+  <meta property="og:locale" content="bn_BD">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="সেরা বিজনেস হাব | Sera Business Hub">
+  <meta name="twitter:description" content="ছোট ব্যবসার পণ্য, স্টক, বিক্রি, লাভ ও বাকি হিসাব পরিচালনার অনলাইন টুল।">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://businesshisab.pages.dev/#organization",
+        "name": "সেরা বিজনেস হাব",
+        "alternateName": "Sera Business Hub",
+        "url": "https://businesshisab.pages.dev/",
+        "logo": "https://businesshisab.pages.dev/app-icon.svg"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://businesshisab.pages.dev/#website",
+        "url": "https://businesshisab.pages.dev/",
+        "name": "সেরা বিজনেস হাব",
+        "alternateName": "Sera Business Hub",
+        "inLanguage": ["bn-BD", "en"],
+        "publisher": {
+          "@id": "https://businesshisab.pages.dev/#organization"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://businesshisab.pages.dev/#webapp",
+        "name": "সেরা বিজনেস হাব",
+        "alternateName": "Sera Business Hub",
+        "url": "https://businesshisab.pages.dev/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "inLanguage": ["bn-BD", "en"],
+        "description": "ছোট ব্যবসার পণ্য তালিকা, স্টক, বিক্রি, লাভ ও বাকি হিসাব পরিচালনার ওয়েব অ্যাপ্লিকেশন।",
+        "publisher": {
+          "@id": "https://businesshisab.pages.dev/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#111a2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="সেরা বিজনেস হাব">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="app-icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+</head>
+<body>
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="brand" aria-label="সেরা বিজনেস হাব">
+      <span class="brand-mark"><i class="fa-solid fa-chart-pie"></i></span>
+      <span class="brand-copy"><strong data-i18n="appTitle">সেরা বিজনেস হাব</strong><small data-i18n="businessManagement">বিজনেস ম্যানেজমেন্ট</small></span>
+    </div>
+
+    <div class="auth-box">
+      <button id="login-btn" class="btn btn-google">
+        <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="login">লগইন / অ্যাকাউন্ট</span>
+      </button>
+      <div id="user-profile" class="user-chip" style="display:none;">
+        <img id="user-photo" src="" alt="User" class="user-avatar">
+        <div class="user-info">
+          <span id="user-name" class="u-name">ইউজার নাম</span>
+          <button id="logout-btn" class="logout-link" data-i18n="logout">লগআউট</button>
+        </div>
+      </div>
+      <div id="auth-inline-status" class="auth-inline-status" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="nav-caption" data-i18n="workspace">ওয়ার্কস্পেস</div>
+    <nav class="nav-menu" aria-label="প্রধান নেভিগেশন">
+      <a href="#dashboard" class="nav-item active" data-page="dashboard"><i class="fa-solid fa-house"></i> <span data-i18n="dashboard">ড্যাশবোর্ড</span></a>
+      <a href="#products" class="nav-item" data-page="products"><i class="fa-solid fa-list-check"></i> <span data-i18n="products">পণ্য তালিকা</span></a>
+      <a href="#electronics" class="nav-item" data-page="electronics"><i class="fa-solid fa-tv"></i> <span data-i18n="electronics">ইলেকট্রনিক্স পণ্য</span></a>
+      <a href="#computer" class="nav-item" data-page="computer"><i class="fa-solid fa-laptop"></i> <span data-i18n="computer">কম্পিউটার সার্ভিস</span></a>
+      <a href="#school" class="nav-item" data-page="school"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="school">স্কুল কলেজ</span></a>
+      <a href="#print" class="nav-item" data-page="print"><i class="fa-solid fa-print"></i> <span data-i18n="print">কার্ড/ফটো প্রিন্ট</span></a>
+      <a href="#bkash" class="nav-item" data-page="bkash"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="bkash">বিকাশ এজেন্ট</span></a>
+      <a href="#nagad" class="nav-item" data-page="nagad"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="nagad">নগদ এজেন্ট</span></a>
+      <a href="#due" class="nav-item" data-page="due"><i class="fa-solid fa-book"></i> <span data-i18n="due">বাকি খাতা</span></a>
+      <a href="#online-products" class="nav-item" data-page="online-products"><i class="fa-solid fa-store"></i> <span data-i18n="onlineProductsMenu">অনলাইন পণ্য</span></a>
+      <a href="#barcode" class="nav-item" data-page="barcode"><i class="fa-solid fa-barcode"></i> <span data-i18n="barcodeMenu">বারকোড দাম</span></a>
+      <a href="#product-photos" class="nav-item" data-page="product-photos"><i class="fa-regular fa-images"></i> <span data-i18n="photoMenu">পণ্যের ছবি</span></a>
+      <a href="#cloud" class="nav-item" data-page="cloud"><i class="fa-solid fa-cloud"></i> <span data-i18n="cloudStorageMenu">ক্লাউড স্টোরেজ</span></a>
+      <a href="#ai-agent" class="nav-item" data-page="ai-agent"><i class="fa-solid fa-robot"></i> <span data-i18n="aiAgentMenu">AI Agent (Jarvis)</span></a>
+      <a href="#admin" class="nav-item" data-page="admin"><i class="fa-solid fa-user-shield"></i> <span data-i18n="adminMenu">অ্যাডমিন প্যানেল</span></a>
+      <a href="#settings" class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i> <span data-i18n="settings">সেটিং</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="navbar">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="অনুসন্ধান করুন" data-i18n-placeholder="search">
+        <span class="search-shortcut" aria-hidden="true">⌕</span>
+      </div>
+      <div class="nav-actions">
+        <button id="sub-status-pill" class="sub-status-pill" type="button" hidden><i class="fa-solid fa-crown"></i> <span id="sub-status-pill-text">৭ দিন ফ্রি</span></button>
+        <span class="secure-label"><i class="fa-solid fa-shield-halved"></i><span data-i18n="secureWorkspace">সুরক্ষিত ওয়ার্কস্পেস</span></span>
+        <button id="install-app-btn" class="btn btn-install" type="button" hidden>
+          <i class="fa-solid fa-download"></i> <span data-i18n="installApp">অ্যাপ ইনস্টল</span>
+        </button>
+        <button id="download-pdf-btn" class="btn btn-pdf">
+          <i class="fa-solid fa-file-pdf"></i> <span data-i18n="monthlyReport">মাসিকের রিপোর্ট (PDF)</span>
+        </button>
+      </div>
+    </header>
+    <div id="site-notice-banner" class="site-notice-banner is-info" role="status" hidden>
+      <i class="fa-solid fa-bullhorn"></i>
+      <span id="site-notice-banner-text"></span>
+    </div>
+
+    <section id="page-dashboard" class="page dashboard-page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="businessOverview">বিজনেস ওভারভিউ</span></div>
+          <h1 class="page-title" data-i18n="dashboard">ড্যাশবোর্ড</h1>
+          <p class="page-subtitle" data-i18n="dashboardSubtitle">আপনার ব্যবসার গুরুত্বপূর্ণ হিসাব, এক জায়গায়।</p>
+        </div>
+        <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="business-date" data-i18n="today">আজকের তারিখ</span></div>
+      </div>
+      <div class="stats-grid">
+        <div class="card stat-card sales-card"><div class="stat-content"><span class="stat-title" data-i18n="monthlySales">মাসিক মোট বিক্রি</span><h2 id="total-sales-val" class="stat-value">৳০</h2><span class="stat-caption" data-i18n="salesCaption">বিক্রির সারসংক্ষেপ</span></div><div class="stat-icon yellow"><i class="fa-solid fa-arrow-trend-up"></i></div></div>
+        <div class="card stat-card profit-card"><div class="stat-content"><span class="stat-title" data-i18n="monthlyProfit">মাসিক মোট লাভ</span><h2 id="total-profit-val" class="stat-value">৳০</h2><span class="stat-caption" data-i18n="profitCaption">বিক্রি থেকে অর্জিত</span></div><div class="stat-icon green"><i class="fa-solid fa-coins"></i></div></div>
+        <div class="card stat-card due-card"><div class="stat-content"><span class="stat-title" data-i18n="totalDue">মোট বাকি</span><h2 id="total-due-val" class="stat-value">৳০</h2><span class="stat-caption" data-i18n="dueCaption">গ্রাহকের বকেয়া হিসাব</span></div><div class="stat-icon coral"><i class="fa-solid fa-clock-rotate-left"></i></div></div>
+      </div>
+      <div class="payment-summary-strip" id="payment-summary-strip">
+        <div class="payment-summary-card is-cash">
+          <span class="payment-summary-label"><i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="cashSales">নগদ বিক্রি (Cash)</span></span>
+          <strong id="sales-cash-val">৳০</strong>
+        </div>
+        <div class="payment-summary-card is-bkash is-clickable" id="dash-bkash-card" role="button" tabindex="0">
+          <div>
+            <span class="payment-summary-label"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="bkashSales">বিকাশ পেমেন্ট (bKash)</span></span>
+            <small class="payment-summary-sub" id="dash-bkash-balance"></small>
+          </div>
+          <strong id="sales-bkash-val">৳০</strong>
+        </div>
+        <div class="payment-summary-card is-nagad is-clickable" id="dash-nagad-card" role="button" tabindex="0">
+          <div>
+            <span class="payment-summary-label"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="nagadSales">নগদ পেমেন্ট (Nagad)</span></span>
+            <small class="payment-summary-sub" id="dash-nagad-balance"></small>
+          </div>
+          <strong id="sales-nagad-val">৳০</strong>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div><h2 data-i18n="inventory">ইনভেন্টরি</h2><p class="section-subtitle" data-i18n="inventorySubtitle">পণ্যের স্টক ও মূল্য এক নজরে দেখুন</p></div>
+        <button id="add-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span data-i18n="newProduct">নতুন পণ্য</span></button>
+      </div>
+      <div class="card table-card">
+        <div class="table-heading"><div><h3 class="table-title" data-i18n="recentProducts">সাম্প্রতিক পণ্য তালিকা</h3><p class="table-subtitle" data-i18n="inventoryHint">আপনার পণ্যের স্টক ও মূল্য ব্যবস্থাপনা করুন</p></div><span class="table-badge"><i class="fa-solid fa-circle"></i><span data-i18n="liveData">লাইভ ডেটা</span></span></div>
+        <div class="table-wrapper"><table id="product-table"><thead><tr>
+          <th data-i18n="image">ছবি</th><th data-i18n="productName">পণ্যের নাম</th><th data-i18n="category">ক্যাটাগরি</th><th data-i18n="stock">স্টক</th><th data-i18n="buyPrice">ক্রয়মূল্য</th><th data-i18n="sellPrice">বিক্রয়মূল্য</th><th data-i18n="action">অ্যাকশন</th>
+        </tr></thead><tbody id="product-tbody"><tr><td colspan="7" class="center" data-i18n="loginToView">তথ্য দেখতে অনুগ্রহ করে লগইন করুন।</td></tr></tbody>
+        <tfoot><tr class="total-row"><td colspan="3"><strong data-i18n="grandTotal">সর্বমোট (Total)</strong></td><td id="total-stock"><strong>০</strong></td><td id="total-buy-price"><strong>৳০</strong></td><td id="total-sell-price"><strong>৳০</strong></td><td></td></tr></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="page-products" class="page"><div class="page-head"><h1 data-i18n="products">পণ্য তালিকা</h1><button class="btn btn-primary open-add">+ <span data-i18n="newProduct">নতুন পণ্য</span></button></div><div class="card"><div id="all-products" class="responsive-list"></div></div></section>
+    <section id="page-electronics" class="page"><div class="page-head"><h1 data-i18n="electronics">ইলেকট্রনিক্স পণ্য</h1><button class="btn btn-primary open-add">+ <span data-i18n="addProduct">পণ্য যোগ করুন</span></button></div><div class="card"><div id="electronics-products" class="responsive-list"></div></div></section>
+
+    <section id="page-computer" class="page">
+      <div class="page-head"><h1 data-i18n="computer">কম্পিউটার সার্ভিস</h1></div>
+      <div class="card"><form id="computer-form" class="inline-form"><select id="cs-name" required><option value="" selected disabled></option><option value="Windows Installation" data-i18n="windowsInstall">উইন্ডোজ ইন্সটল</option><option value="Software Installation" data-i18n="softwareInstall">সফটওয়্যার ইন্সটল</option><option value="Computer Repair" data-i18n="computerRepair">কম্পিউটার মেরামত</option><option value="Hardware Upgrade" data-i18n="hardwareUpgrade">হার্ডওয়্যার / RAM / SSD আপগ্রেড</option><option value="Virus Removal" data-i18n="virusRemoval">ভাইরাস পরিষ্কার</option><option value="Printer Setup" data-i18n="printerSetup">প্রিন্টার সেটআপ</option><option value="Network Setup" data-i18n="networkSetup">নেটওয়ার্ক / ইন্টারনেট সেটআপ</option><option value="Data Recovery" data-i18n="dataRecovery">ডাটা রিকভারি</option><option value="Typing and Printing" data-i18n="typingPrinting">টাইপিং / প্রিন্টিং</option><option value="Online Application" data-i18n="onlineApplication">অনলাইন আবেদন</option><option value="Other" data-i18n="otherComputerService">অন্যান্য</option><option value="Document Printing" data-i18n="documentPrint">ডকুমেন্ট প্রিন্ট</option><option value="Document Photocopy" data-i18n="documentPhotocopy">ডকুমেন্ট ফটোকপি</option><option value="ID Card Photocopy" data-i18n="idCardPhotocopy">আইডি কার্ড ফটোকপি</option><option value="Photo Printing - All Sizes" data-i18n="photoAllSizes">ছবি প্রিন্ট — সব সাইজ</option><option value="Passport Size Photo" data-i18n="passportPhoto">পাসপোর্ট সাইজ ছবি</option><option value="3R Size Photo" data-i18n="photo3R">৩R সাইজ ছবি</option><option value="All Print" data-i18n="allPrint">সব ধরনের প্রিন্ট</option></select><select id="cs-color"><option value="color" data-i18n="colorPrint">কালার</option><option value="bw" data-i18n="blackWhitePrint">সাদা-কালো</option><option value="non" data-i18n="nonPrint">নন</option></select><input id="cs-qty" type="number" min="1" step="1" value="1" placeholder="পৃষ্ঠা সংখ্যা" data-i18n-placeholder="pageCount" required><input id="cs-details" placeholder="সার্ভিসের বিবরণ" data-i18n-placeholder="serviceDetails"><input id="cs-price" type="number" placeholder="মূল্য" data-i18n-placeholder="price" required><select id="cs-payment" aria-label="Payment method"><option value="cash" data-i18n="payCash">নগদ (Cash)</option><option value="bkash" data-i18n="payBkash">বিকাশ (bKash)</option><option value="nagad" data-i18n="payNagad">নগদ (Nagad)</option></select><button class="btn btn-primary" data-i18n="save">সেভ</button></form></div>
+      <div class="card"><div id="computer-list" class="responsive-list"></div></div>
+    </section>
+
+    <section id="page-school" class="page">
+      <div class="page-head"><h1 data-i18n="school">স্কুল কলেজ</h1><button class="btn btn-primary" id="school-add-btn" data-i18n="addInfo">+ তথ্য যোগ করুন</button></div>
+      <div class="card"><h3 data-i18n="studentInfo">শিক্ষার্থীর তথ্য</h3><form id="school-form" class="inline-form"><input id="school-name" placeholder="স্কুল / কলেজের নাম" data-i18n-placeholder="schoolName" required><input id="student-name" placeholder="শিক্ষার্থীর নাম" data-i18n-placeholder="studentName" required><input id="student-phone" placeholder="মোবাইল নম্বর" data-i18n-placeholder="mobile"><input id="student-class" placeholder="শ্রেণি/ক্লাস" data-i18n-placeholder="class"><input id="student-fee" type="number" placeholder="ফি" data-i18n-placeholder="fee"><select id="school-payment" aria-label="Payment method"><option value="cash" data-i18n="payCash">নগদ (Cash)</option><option value="bkash" data-i18n="payBkash">বিকাশ (bKash)</option><option value="nagad" data-i18n="payNagad">নগদ (Nagad)</option></select><div id="school-custom-fields" class="inline-form"></div><button class="btn btn-primary" data-i18n="save">সেভ</button></form></div>
+      <div class="card"><h3 data-i18n="customQuestions">নিজের প্রশ্ন যোগ করুন</h3><form id="school-question-form" class="inline-form"><input id="school-question-input" placeholder="প্রশ্নের নাম" data-i18n-placeholder="questionName" required><button class="btn btn-primary" data-i18n="addQuestion">প্রশ্ন যোগ করুন</button></form><div id="school-questions-list" class="responsive-list"></div></div>
+      <div class="card"><div id="school-list" class="responsive-list"></div></div>
+      <div class="card"><h3 data-i18n="wordDocument">Word ফাইল প্রিন্ট হিসাব</h3><form id="school-document-form" class="inline-form"><input id="document-school-name" placeholder="স্কুল / কলেজের নাম" data-i18n-placeholder="schoolName" required><input id="school-word-file" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><input id="document-file-name" placeholder="ফাইলের নাম" data-i18n-placeholder="fileName" required><input id="document-pages" type="number" min="1" step="1" placeholder="পৃষ্ঠা সংখ্যা" data-i18n-placeholder="pageCount" required><input id="document-page-rate" type="number" min="0" step="0.01" placeholder="প্রতি পৃষ্ঠার দাম" data-i18n-placeholder="pageRate" required><input id="document-total-price" type="number" placeholder="মোট টাকা" data-i18n-placeholder="totalPrice" readonly><select id="document-payment" aria-label="Payment method"><option value="cash" data-i18n="payCash">নগদ (Cash)</option><option value="bkash" data-i18n="payBkash">বিকাশ (bKash)</option><option value="nagad" data-i18n="payNagad">নগদ (Nagad)</option></select><button class="btn btn-primary" data-i18n="uploadSave">আপলোড ও সেভ</button></form><p id="school-documents-status" class="hint" role="status" aria-live="polite"></p><progress id="school-documents-progress" max="100" value="0" aria-label="Upload progress" hidden></progress><div id="school-documents-list" class="responsive-list"></div></div>
+    </section>
+
+    <section id="page-print" class="page">
+      <div class="page-head"><h1 data-i18n="print">কার্ড/ফটো প্রিন্ট</h1><button class="btn btn-primary" id="print-add-btn" data-i18n="addOrder">+ অর্ডার যোগ করুন</button></div>
+      <div class="card"><form id="print-form" class="inline-form"><input id="print-name" placeholder="কাস্টমারের নাম" data-i18n-placeholder="customerName" required><input id="print-phone" placeholder="মোবাইল নম্বর" data-i18n-placeholder="mobile"><input id="print-type" placeholder="অর্ডারের ধরন (কার্ড/ফটো/প্রিন্ট)" data-i18n-placeholder="orderType"><input id="print-qty" type="number" placeholder="পরিমাণ" data-i18n-placeholder="quantity" value="1"><input id="print-price" type="number" placeholder="মূল্য" data-i18n-placeholder="price" required><select id="print-payment" aria-label="Payment method"><option value="cash" data-i18n="payCash">নগদ (Cash)</option><option value="bkash" data-i18n="payBkash">বিকাশ (bKash)</option><option value="nagad" data-i18n="payNagad">নগদ (Nagad)</option></select><button class="btn btn-primary" data-i18n="save">সেভ</button></form></div>
+      <div class="card"><div id="print-list" class="responsive-list"></div></div>
+    </section>
+
+    <section id="page-bkash" class="page">
+      <div class="page-head"><h1 data-i18n="bkash">বিকাশ এজেন্ট</h1></div>
+      <div class="card agent-hisab-setup">
+        <div class="agent-hisab-head">
+          <h3 data-i18n="walletAutoHisabTitle">অটোমেটিক বিকাশ হিসাব</h3>
+          <form id="bkash-hisab-form" class="agent-hisab-form">
+            <label><span data-i18n="walletOpeningLabel">শুরুর ব্যালেন্স (৳)</span><input id="bkash-opening-input" type="number" step="0.01" placeholder="0"></label>
+            <label><span data-i18n="walletCommRateLabel">কমিশন (প্রতি ৳১০০০-এ)</span><input id="bkash-comm-rate-input" type="number" step="0.01" min="0" placeholder="4.10"></label>
+            <button type="submit" class="small-btn" data-i18n="save">সেভ</button>
+          </form>
+        </div>
+        <div id="bkash-auto-hisab" class="agent-auto-hisab is-bkash"></div>
+      </div>
+      <div class="card agent-card">
+        <h3 data-i18n="saveCustomerTransaction">কাস্টমারের নম্বর / লেনদেন সংরক্ষণ</h3>
+        <p class="hint" data-i18n="bkashInfo">এখানে নম্বর আলাদা করে সংরক্ষণ হবে। OTP verification ব্যবহার করতে Firebase Console-এ Phone Authentication চালু করতে হবে। এই ফর্ম নিজে থেকে bKash-এর আসল অ্যাকাউন্টের লেনদেন পড়বে না।</p>
+        <form id="bkash-form" class="inline-form"><input id="bkash-name" placeholder="কাস্টমারের নাম" data-i18n-placeholder="customerName"><input id="bkash-phone" placeholder="বিকাশ নম্বর" data-i18n-placeholder="bkashNumber" required><select id="bkash-type"><option value="cash-in">Cash In</option><option value="cash-out">Cash Out</option><option value="payment">Payment</option><option value="send-money">Send Money</option><option value="float" data-i18n="walletBalanceLoad">ব্যালেন্স অ্যাড / লোড</option></select><input id="bkash-amount" type="number" placeholder="টাকার পরিমাণ" data-i18n-placeholder="amount" required><input id="bkash-note" placeholder="নোট" data-i18n-placeholder="note"><button class="btn btn-primary" data-i18n="saveTransaction">লেনদেন সেভ</button></form>
+      </div>
+      <div id="bkash-summary-strip" class="agent-kpi-strip is-bkash"></div>
+      <div class="card">
+        <div class="agent-ledger-head">
+          <h3 data-i18n="bkashAllHeading">বিকাশ সব লেনদেন</h3>
+          <div class="agent-filters">
+            <input id="bkash-search" class="agent-search-input" type="search" placeholder="নাম, নম্বর বা নোট খুঁজুন..." data-i18n-placeholder="walletSearchPlaceholder">
+            <select id="bkash-type-filter" class="due-pay-method" aria-label="Transaction type filter">
+              <option value="all" data-i18n="walletFilterAllTypes">সব ধরন</option>
+              <option value="cash-in">Cash In</option>
+              <option value="cash-out">Cash Out</option>
+              <option value="payment">Payment</option>
+              <option value="send-money">Send Money</option>
+              <option value="float" data-i18n="walletBalanceLoad">ব্যালেন্স অ্যাড / লোড</option>
+            </select>
+            <select id="bkash-period-filter" class="due-pay-method" aria-label="Time period filter">
+              <option value="all" data-i18n="walletPeriodAll">সব সময়</option>
+              <option value="today" data-i18n="walletPeriodToday">আজ</option>
+              <option value="month" data-i18n="walletPeriodMonth">এই মাস</option>
+            </select>
+            <button type="button" id="bkash-export-csv" class="small-btn"><i class="fa-solid fa-file-csv"></i> <span data-i18n="walletExportCsv">CSV ডাউনলোড</span></button>
+          </div>
+        </div>
+        <div id="bkash-filtered-summary" class="agent-ledger-meta"></div>
+        <div id="bkash-list" class="responsive-list"></div>
+      </div>
+    </section>
+
+    <section id="page-nagad" class="page">
+      <div class="page-head"><h1 data-i18n="nagad">নগদ এজেন্ট</h1></div>
+      <div class="card agent-hisab-setup">
+        <div class="agent-hisab-head">
+          <h3 data-i18n="walletNagadAutoHisabTitle">অটোমেটিক নগদ হিসাব</h3>
+          <form id="nagad-hisab-form" class="agent-hisab-form">
+            <label><span data-i18n="walletOpeningLabel">শুরুর ব্যালেন্স (৳)</span><input id="nagad-opening-input" type="number" step="0.01" placeholder="0"></label>
+            <label><span data-i18n="walletCommRateLabel">কমিশন (প্রতি ৳১০০০-এ)</span><input id="nagad-comm-rate-input" type="number" step="0.01" min="0" placeholder="4.10"></label>
+            <button type="submit" class="small-btn" data-i18n="save">সেভ</button>
+          </form>
+        </div>
+        <div id="nagad-auto-hisab" class="agent-auto-hisab is-nagad"></div>
+      </div>
+      <div class="card agent-card">
+        <h3 data-i18n="saveCustomerTransaction">কাস্টমারের নম্বর / লেনদেন সংরক্ষণ</h3>
+        <p class="hint" data-i18n="nagadInfo">নম্বর ও লেনদেন আলাদাভাবে Firebase-এ সংরক্ষণ হবে। আসল Nagad account-এর transaction automatically পড়ার জন্য Nagad API/merchant access প্রয়োজন।</p>
+        <form id="nagad-form" class="inline-form"><input id="nagad-name" placeholder="কাস্টমারের নাম" data-i18n-placeholder="customerName"><input id="nagad-phone" placeholder="নগদ নম্বর" data-i18n-placeholder="nagadNumber" required><select id="nagad-type"><option value="cash-in">Cash In</option><option value="cash-out">Cash Out</option><option value="payment">Payment</option><option value="send-money">Send Money</option><option value="float" data-i18n="walletBalanceLoad">ব্যালেন্স অ্যাড / লোড</option></select><input id="nagad-amount" type="number" placeholder="টাকার পরিমাণ" data-i18n-placeholder="amount" required><input id="nagad-note" placeholder="নোট" data-i18n-placeholder="note"><button class="btn btn-primary" data-i18n="saveTransaction">লেনদেন সেভ</button></form>
+      </div>
+      <div id="nagad-summary-strip" class="agent-kpi-strip is-nagad"></div>
+      <div class="card">
+        <div class="agent-ledger-head">
+          <h3 data-i18n="nagadAllHeading">নগদ সব লেনদেন</h3>
+          <div class="agent-filters">
+            <input id="nagad-search" class="agent-search-input" type="search" placeholder="নাম, নম্বর বা নোট খুঁজুন..." data-i18n-placeholder="walletSearchPlaceholder">
+            <select id="nagad-type-filter" class="due-pay-method" aria-label="Transaction type filter">
+              <option value="all" data-i18n="walletFilterAllTypes">সব ধরন</option>
+              <option value="cash-in">Cash In</option>
+              <option value="cash-out">Cash Out</option>
+              <option value="payment">Payment</option>
+              <option value="send-money">Send Money</option>
+              <option value="float" data-i18n="walletBalanceLoad">ব্যালেন্স অ্যাড / লোড</option>
+            </select>
+            <select id="nagad-period-filter" class="due-pay-method" aria-label="Time period filter">
+              <option value="all" data-i18n="walletPeriodAll">সব সময়</option>
+              <option value="today" data-i18n="walletPeriodToday">আজ</option>
+              <option value="month" data-i18n="walletPeriodMonth">এই মাস</option>
+            </select>
+            <button type="button" id="nagad-export-csv" class="small-btn"><i class="fa-solid fa-file-csv"></i> <span data-i18n="walletExportCsv">CSV ডাউনলোড</span></button>
+          </div>
+        </div>
+        <div id="nagad-filtered-summary" class="agent-ledger-meta"></div>
+        <div id="nagad-list" class="responsive-list"></div>
+      </div>
+    </section>
+
+    <section id="page-due" class="page">
+      <div class="page-head"><h1 data-i18n="due">বাকি খাতা</h1></div>
+      <div class="card"><form id="due-form" class="inline-form"><input id="due-name" placeholder="কাস্টমারের নাম" data-i18n-placeholder="customerName" required><input id="due-phone" placeholder="মোবাইল নম্বর" data-i18n-placeholder="mobile" required><input id="due-amount" type="number" placeholder="বাকি টাকা" data-i18n-placeholder="dueAmount" required><select id="due-status"><option value="due" data-i18n="dueShort">বাকি</option><option value="paid" data-i18n="paid">পরিশোধ</option></select><select id="due-payment" aria-label="Payment method"><option value="cash" data-i18n="payCash">নগদ (Cash)</option><option value="bkash" data-i18n="payBkash">বিকাশ (bKash)</option><option value="nagad" data-i18n="payNagad">নগদ (Nagad)</option></select><input id="due-note" placeholder="নোট" data-i18n-placeholder="note"><button class="btn btn-primary" data-i18n="save">সেভ</button></form></div>
+      <div class="card"><div id="due-list" class="responsive-list"></div></div>
+    </section>
+
+    <section id="page-barcode" class="page">
+      <div class="page-head">
+        <div><h1 data-i18n="barcodeTitle">বারকোড থেকে দাম খুঁজুন</h1><p class="page-subtitle" data-i18n="barcodeDescription">কোড স্ক্যান করে আপনার স্টক ও অনলাইনে পণ্যের দাম ও তথ্য দেখুন।</p></div>
+      </div>
+      <div class="card scanner-card">
+        <div class="scanner-actions">
+          <button type="button" id="barcode-start-btn" class="btn btn-primary"><i class="fa-solid fa-camera"></i><span data-i18n="scanStart">ক্যামেরা দিয়ে স্ক্যান</span></button>
+          <button type="button" id="barcode-stop-btn" class="btn btn-secondary" hidden><i class="fa-solid fa-stop"></i><span data-i18n="scanStop">স্ক্যান বন্ধ</span></button>
+          <button type="button" id="barcode-image-btn" class="btn btn-secondary"><i class="fa-solid fa-image"></i><span data-i18n="scanImage">ছবি থেকে স্ক্যান</span></button>
+          <input type="file" id="barcode-image-input" accept="image/*" hidden>
+        </div>
+        <video id="barcode-video" class="barcode-video" autoplay muted playsinline hidden></video>
+        <p id="barcode-camera-status" class="hint" role="status" aria-live="polite" data-i18n="cameraHelp">ক্যামেরা বা ছবি দিয়ে স্ক্যান করুন অথবা বারকোড নম্বর লিখুন।</p>
+        <form id="barcode-price-form" class="barcode-form">
+          <input id="barcode-price-input" type="text" inputmode="numeric" autocomplete="off" maxlength="80" placeholder="বারকোড নম্বর লিখুন" data-i18n-placeholder="barcodePlaceholder" required>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="barcodeLookupBtn">দাম খুঁজুন</span></button>
+        </form>
+        <div id="barcode-price-results" class="lookup-results" hidden>
+          <div class="lookup-code"><span data-i18n="codeLabel">বারকোড:</span> <code id="barcode-price-result-code"></code></div>
+          <div id="barcode-inventory-status" class="status-box" hidden></div>
+          <div id="barcode-inventory-product" class="barcode-product-result" hidden>
+            <img id="barcode-local-image" class="barcode-product-image" alt="" hidden>
+            <div class="barcode-product-info"><strong id="barcode-local-name"></strong><p id="barcode-local-meta"></p><span data-i18n="savedSellPrice">আপনার সংরক্ষিত বিক্রয়মূল্য</span><strong id="barcode-local-price" class="barcode-local-price"></strong></div>
+          </div>
+          <div id="barcode-online-status" class="status-box" hidden></div>
+          <div id="barcode-online-product" class="barcode-product-result" hidden>
+            <img id="barcode-online-image" class="barcode-product-image" alt="" hidden>
+            <div class="barcode-product-info">
+              <strong id="barcode-online-name"></strong>
+              <p id="barcode-online-meta"></p>
+              <strong id="barcode-online-price" class="barcode-local-price" hidden></strong>
+              <div id="barcode-online-offers" class="barcode-offers"></div>
+              <button type="button" id="barcode-add-product-btn" class="btn btn-primary small-action-btn" hidden><i class="fa-solid fa-plus"></i> <span data-i18n="addToInventory">পণ্য তালিকায় যোগ করুন</span></button>
+            </div>
+          </div>
+          <p class="hint" data-i18n="priceDisclaimer">Google-এর ফলাফল অঞ্চল ও পণ্যভেদে ভিন্ন হতে পারে; দাম নিশ্চিত নয়।</p>
+          <div class="lookup-links">
+            <a id="barcode-google-price-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="googlePriceSearch">Google-এ দাম খুঁজুন</a>
+            <a id="barcode-google-shopping-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="googleShopping">Google Shopping</a>
+            <a id="barcode-google-images-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="googleImages">Google Images-এ ছবি দেখুন</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-product-photos" class="page">
+      <div class="page-head">
+        <div><h1 data-i18n="photoTitle">অনলাইনে পণ্যের ছবি</h1><p class="page-subtitle" data-i18n="photoDescription">বারকোড নম্বর দিয়ে Google Images-এ পণ্যের ছবি খুঁজুন।</p></div>
+      </div>
+      <div class="card scanner-card">
+        <form id="product-photo-form" class="barcode-form">
+          <input id="product-photo-input" type="text" inputmode="numeric" autocomplete="off" maxlength="80" placeholder="বারকোড নম্বর লিখুন" data-i18n-placeholder="barcodePlaceholder" required>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="photoSearch">পণ্যের ছবি খুঁজুন</span></button>
+        </form>
+        <p class="hint" data-i18n="photoFromScanHint">বারকোড স্ক্যান পেজে স্ক্যান করা নম্বর এখানে স্বয়ংক্রিয়ভাবে আসবে।</p>
+        <div id="product-photo-results" class="lookup-results" hidden>
+          <div class="lookup-code"><span data-i18n="codeLabel">বারকোড:</span> <code id="product-photo-result-code"></code></div>
+          <div id="product-local-photo" class="barcode-product-result" hidden>
+            <img id="product-local-image" class="barcode-product-image" alt="" hidden>
+            <div class="barcode-product-info"><strong id="product-local-name"></strong><p id="product-local-meta"></p></div>
+          </div>
+          <div class="lookup-links">
+            <a id="product-google-images-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="googleImages">Google Images-এ ছবি দেখুন</a>
+            <a id="product-google-details-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="googleProductDetails">Google-এ পণ্যের তথ্য দেখুন</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-online-products" class="page">
+      <div class="page-head">
+        <div><h1 data-i18n="onlineCatalogTitle">জেলা অনুযায়ী অনলাইন পণ্য</h1><p class="page-subtitle" data-i18n="onlineCatalogDescription">জেলা বেছে সেই এলাকার প্রকাশিত পণ্যের তালিকা দেখুন।</p></div>
+      </div>
+      <div class="card">
+        <label for="online-district-filter" data-i18n="selectDistrict">জেলা নির্বাচন করুন</label>
+        <select id="online-district-filter" class="language-select"></select>
+        <p class="hint" data-i18n="onlineCatalogHint">শুধু প্রকাশিত পণ্যের নাম, ছবি, বিক্রয়মূল্য ও স্টক দেখানো হয়।</p>
+        <p id="online-products-status" class="status-box" role="status" aria-live="polite" data-i18n="onlineChooseDistrict">পণ্য দেখতে একটি জেলা নির্বাচন করুন।</p>
+        <div id="online-products-list" class="online-products-grid"></div>
+      </div>
+    </section>
+
+    <section id="page-cloud" class="page">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="cloudTitle">ক্লাউড স্টোরেজ</h1>
+          <p class="page-subtitle" data-i18n="cloudSubtitle">নিরাপদ ফাইল আপলোড, ফোল্ডার, প্রিভিউ এবং ৭ দিনের শেয়ার লিংক।</p>
+        </div>
+        <a href="/cloud/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><i class="fa-solid fa-up-right-from-square"></i> <span data-i18n="cloudOpenStandalone">আলাদা উইন্ডো</span></a>
+      </div>
+
+      <div class="card cloud-quota-card">
+        <div class="cloud-quota-head">
+          <div>
+            <strong id="cloud-owner">My Drive</strong>
+            <div class="hint" style="margin:2px 0 0" data-i18n="cloudQuotaLabel">মোট স্টোরেজ কোটা: ১০ GB</div>
+          </div>
+          <strong id="cloud-usage">0 B / 10 GB</strong>
+        </div>
+        <div class="cloud-bar"><i id="cloud-used-bar"></i></div>
+      </div>
+
+      <div class="card">
+        <div id="cloud-dropzone" class="cloud-dropzone">
+          <div class="cloud-drop-info">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <div>
+              <strong data-i18n="cloudDropTitle">ফাইল নির্বাচন করুন বা এখানে টেনে আনুন</strong>
+              <p class="hint" style="margin:2px 0 0" data-i18n="cloudDropHint">প্রতি ফাইল সর্বোচ্চ ৫০ MB (ছবি, ভিডিও, PDF, ডকুমেন্ট)।</p>
+            </div>
+          </div>
+          <div class="cloud-upload-controls">
+            <input id="cloud-file-input" type="file" multiple>
+            <button type="button" id="cloud-upload-btn" class="btn btn-primary"><i class="fa-solid fa-upload"></i> <span data-i18n="cloudUpload">আপলোড</span></button>
+          </div>
+        </div>
+
+        <div class="cloud-toolbar">
+          <form id="cloud-folder-form" class="cloud-folder-form">
+            <input id="cloud-folder-name" type="text" maxlength="80" placeholder="নতুন ফোল্ডারের নাম" data-i18n-placeholder="cloudFolderPlaceholder" required>
+            <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-folder-plus"></i> <span data-i18n="cloudNewFolder">নতুন ফোল্ডার</span></button>
+          </form>
+          <div class="cloud-toolbar-actions">
+            <input id="cloud-search-input" type="text" placeholder="ফাইল বা ফোল্ডার খুঁজুন..." data-i18n-placeholder="cloudSearchPlaceholder">
+            <button type="button" id="cloud-home-btn" class="btn btn-secondary"><i class="fa-solid fa-house"></i> <span data-i18n="cloudHome">মূল ফোল্ডার</span></button>
+            <button type="button" id="cloud-refresh-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate"></i> <span data-i18n="cloudRefresh">রিফ্রেশ</span></button>
+          </div>
+        </div>
+
+        <nav id="cloud-breadcrumb" class="cloud-breadcrumb" aria-label="Folder path"></nav>
+        <p id="cloud-status" class="status-box" role="status" aria-live="polite" hidden></p>
+        <div id="cloud-items" class="cloud-grid"></div>
+      </div>
+    </section>
+
+    <section id="page-ai-agent" class="page">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="jarvisTitle">AI Agent — Jarvis</h1>
+          <p class="page-subtitle" data-i18n="jarvisSubtitle">Google AI Studio (Gemini)-এর মাধ্যমে ব্যবসার সব কাজ এক জায়গায় পরিচালনা করুন।</p>
+        </div>
+        <div class="jarvis-head-actions">
+          <button type="button" id="jarvis-open-hud-btn" class="btn btn-primary jarvis-hud-launch-inline"><i class="fa-solid fa-atom"></i> <span data-i18n="jarvisHudOpenBtn">HUD কমান্ড সেন্টার</span></button>
+          <button type="button" id="jarvis-always-on-btn" class="btn btn-secondary" aria-pressed="false" title="Always-On Background Voice & Wake Word"><i class="fa-solid fa-satellite-dish"></i> <span data-i18n="jarvisAlwaysOnOff">সবসময় অ্যাক্টিভ</span></button>
+          <button type="button" id="jarvis-pip-btn" class="btn btn-secondary" title="Floating Always-On-Top Window (Outside App)"><i class="fa-solid fa-up-right-from-square"></i> <span data-i18n="jarvisPipBtn">ভাসমান উইন্ডো</span></button>
+          <button type="button" id="jarvis-camera-btn" class="btn btn-secondary" title="Camera Access"><i class="fa-solid fa-camera"></i> <span data-i18n="jarvisCameraBtn">ক্যামেরা</span></button>
+          <button type="button" id="jarvis-screen-btn" class="btn btn-secondary" title="PC / Mobile Screen View"><i class="fa-solid fa-desktop"></i> <span data-i18n="jarvisScreenBtn">স্ক্রিন দেখুন</span></button>
+          <button type="button" id="jarvis-search-toggle" class="btn btn-secondary jarvis-toggle-active"><i class="fa-solid fa-globe"></i> <span data-i18n="jarvisSearchOn">ওয়েব সার্চ চালু</span></button>
+          <button type="button" id="jarvis-memory-toggle" class="btn btn-secondary"><i class="fa-solid fa-brain"></i> <span data-i18n="jarvisMemoryBtn">মেমোরি</span> (<span id="jarvis-memory-count">0</span>)</button>
+          <button type="button" id="jarvis-tts-toggle" class="btn btn-secondary"><i class="fa-solid fa-volume-high"></i> <span data-i18n="jarvisVoiceOff">ভয়েস বন্ধ</span></button>
+          <button type="button" id="jarvis-clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> <span data-i18n="jarvisClear">চ্যাট মুছুন</span></button>
+        </div>
+      </div>
+
+      <div id="jarvis-memory-panel" class="card jarvis-memory-panel" hidden>
+        <div class="jarvis-memory-head">
+          <h3 data-i18n="jarvisMemoryTitle">Jarvis দীর্ঘমেয়াদী মেমোরি</h3>
+          <span class="hint" data-i18n="jarvisMemoryHint">আপনার গুরুত্বপূর্ণ ব্যবসার নিয়ম, পছন্দ বা রিমাইন্ডার এখানে সেভ করলে Jarvis সবসময় মনে রাখবে।</span>
+        </div>
+        <form id="jarvis-memory-form" class="inline-form">
+          <select id="jarvis-memory-category" aria-label="Memory category">
+            <option value="notes" data-i18n="jarvisMemNotes">নোট</option>
+            <option value="projects" data-i18n="jarvisMemProjects">প্রজেক্ট</option>
+            <option value="preferences" data-i18n="jarvisMemPrefs">পছন্দ</option>
+            <option value="reminders" data-i18n="jarvisMemReminders">রিমাইন্ডার</option>
+          </select>
+          <input id="jarvis-memory-text" type="text" maxlength="300" placeholder="যেমন: আমার দোকানের নাম সেরা এন্টারপ্রাইজ..." data-i18n-placeholder="jarvisMemoryPlaceholder" required>
+          <button type="submit" class="btn btn-primary" data-i18n="jarvisMemorySave">মেমোরি সেভ</button>
+        </form>
+        <div id="jarvis-memory-list" class="jarvis-memory-list"></div>
+      </div>
+
+      <div class="card jarvis-card">
+        <div id="jarvis-live-bar" class="jarvis-live-bar"></div>
+
+        <div class="jarvis-quick-prompts" id="jarvis-quick-prompts">
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptData"><i class="fa-solid fa-chart-line"></i> <span data-i18n="jarvisChipData">ব্যবসার সারসংক্ষেপ</span></button>
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptStock"><i class="fa-solid fa-boxes-stacked"></i> <span data-i18n="jarvisChipStock">কম স্টক ও প্ল্যান</span></button>
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptWallet"><i class="fa-solid fa-wallet"></i> <span data-i18n="jarvisChipWallet">বিকাশ ও নগদ অডিট</span></button>
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptDue"><i class="fa-solid fa-envelope-open-text"></i> <span data-i18n="jarvisChipDue">বাকি তাগাদা মেসেজ</span></button>
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptFile"><i class="fa-solid fa-file-circle-check"></i> <span data-i18n="jarvisChipFile">রসিদ / ফাইল বিশ্লেষণ</span></button>
+          <button type="button" class="jarvis-chip" data-prompt-key="jarvisPromptSearch"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="jarvisChipSearch">লাইভ ওয়েব সার্চ</span></button>
+        </div>
+
+        <div id="jarvis-page-vision-dock" class="jarvis-vision-dock" hidden>
+          <div class="jarvis-vision-head">
+            <span id="jarvis-page-vision-label" class="jarvis-vision-label" data-i18n="jarvisVisionFeedLabel">লাইভ ভিশন ফিড</span>
+            <div class="jarvis-vision-actions">
+              <button type="button" id="jarvis-page-cam-flip-btn" class="jarvis-hud-tool-btn" hidden title="Switch Camera"><i class="fa-solid fa-camera-rotate"></i> <span data-i18n="jarvisCameraFlipBtn">ক্যামেরা বদল</span></button>
+              <button type="button" id="jarvis-page-vision-snap-btn" class="jarvis-hud-tool-btn is-active" title="Capture & Analyze"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="jarvisVisionSnapBtn">দেখে বিশ্লেষণ</span></button>
+              <button type="button" id="jarvis-page-vision-stop-btn" class="jarvis-hud-tool-btn is-close" title="Stop Vision"><i class="fa-solid fa-stop"></i> <span data-i18n="jarvisVisionStopBtn">বন্ধ</span></button>
+            </div>
+          </div>
+          <video id="jarvis-page-vision-video" class="jarvis-vision-video" autoplay muted playsinline></video>
+        </div>
+
+        <div id="jarvis-messages" class="jarvis-messages" aria-live="polite"></div>
+
+        <div id="jarvis-file-chip" class="jarvis-file-chip" hidden>
+          <i class="fa-solid fa-paperclip"></i>
+          <span id="jarvis-file-name"></span>
+          <button type="button" id="jarvis-file-remove" class="jarvis-copy-btn" aria-label="Remove attachment">✕</button>
+        </div>
+
+        <form id="jarvis-form" class="jarvis-form">
+          <input id="jarvis-file-input" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css" hidden>
+          <button type="button" id="jarvis-attach-btn" class="btn btn-secondary" title="Attach file or image"><i class="fa-solid fa-paperclip"></i></button>
+          <input id="jarvis-input" type="text" maxlength="4000" autocomplete="off" placeholder="Jarvis-কে বলুন বা ছবি/ফাইল সংযুক্ত করুন (যেমন: বিক্রি, বাকি, বিকাশ বা সার্চ)..." data-i18n-placeholder="jarvisPlaceholder">
+          <button type="button" id="jarvis-mic-btn" class="btn btn-secondary" title="Voice input"><i class="fa-solid fa-microphone"></i></button>
+          <button type="submit" id="jarvis-send-btn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="jarvisSend">পাঠান</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-admin" class="page">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="adminTitle">অ্যাডমিন প্যানেল</h1>
+          <p class="page-subtitle" data-i18n="adminSubtitle">ওয়েবসাইটের নোটিশ, ফিচার কন্ট্রোল, ফাইল মডারেশন ও ব্যবসার সারসংক্ষেপ পরিচালনা করুন।</p>
+        </div>
+        <div id="admin-head-actions" class="jarvis-head-actions" hidden>
+          <span id="admin-actor-label" class="admin-actor-badge"></span>
+          <button type="button" id="admin-head-zip-btn" class="btn btn-primary"><i class="fa-solid fa-file-zipper"></i> <span data-i18n="adminExportZip">সম্পূর্ণ প্রজেক্ট ZIP ডাউনলোড</span></button>
+          <button type="button" id="admin-refresh-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate"></i> <span data-i18n="cloudRefresh">রিফ্রেশ</span></button>
+          <button type="button" id="admin-lock-btn" class="btn danger"><i class="fa-solid fa-lock"></i> <span data-i18n="adminLock">লক করুন</span></button>
+        </div>
+      </div>
+
+      <div id="admin-auth-card" class="card admin-auth-card">
+        <div class="admin-auth-head">
+          <div class="admin-shield-icon"><i class="fa-solid fa-user-shield"></i></div>
+          <div>
+            <h3 id="admin-auth-heading" data-i18n="adminLoginTitle">অ্যাডমিন অ্যাক্সেস যাচাই</h3>
+            <p id="admin-auth-desc" class="hint" data-i18n="adminLoginHint">অ্যাডমিন প্যানেল খুলতে আপনার অ্যাডমিন পাসকোড দিন।</p>
+          </div>
+        </div>
+
+        <form id="admin-setup-form" class="admin-auth-form" hidden>
+          <input id="admin-setup-pass" type="password" minlength="6" maxlength="128" autocomplete="new-password" placeholder="নতুন অ্যাডমিন পাসকোড (কমপক্ষে ৬ অক্ষর)" data-i18n-placeholder="adminSetupPlaceholder" required>
+          <input id="admin-setup-confirm" type="password" minlength="6" maxlength="128" autocomplete="new-password" placeholder="পাসকোড নিশ্চিত করুন" data-i18n-placeholder="adminSetupConfirmPlaceholder" required>
+          <button type="submit" id="admin-setup-btn" class="btn btn-primary"><i class="fa-solid fa-key"></i> <span data-i18n="adminSetupBtn">অ্যাডমিন পাসকোড সেট ও চালু করুন</span></button>
+        </form>
+
+        <form id="admin-login-form" class="admin-auth-form" hidden>
+          <input id="admin-login-pass" type="password" minlength="1" maxlength="128" autocomplete="current-password" placeholder="অ্যাডমিন পাসকোড লিখুন" data-i18n-placeholder="adminPassPlaceholder" required>
+          <button type="submit" id="admin-login-btn" class="btn btn-primary"><i class="fa-solid fa-unlock"></i> <span data-i18n="adminLoginBtn">প্যানেল খুলুন</span></button>
+        </form>
+
+        <div id="admin-firebase-unlock-wrap" class="admin-firebase-unlock" hidden>
+          <button type="button" id="admin-firebase-unlock-btn" class="btn btn-secondary"><i class="fa-brands fa-google"></i> <span data-i18n="adminGoogleUnlock">Google অ্যাডমিন অ্যাকাউন্ট দিয়ে খুলুন</span></button>
+        </div>
+
+        <div id="admin-google-signin-wrap" class="admin-google-signin-wrap" hidden>
+          <p id="admin-google-account-note" class="hint"></p>
+          <button type="button" id="admin-google-signin-btn" class="btn btn-secondary"><i class="fa-brands fa-google"></i> <span data-i18n="adminSignInGoogle">অ্যাডমিন Gmail দিয়ে লগইন করুন</span></button>
+        </div>
+
+        <p id="admin-auth-status" class="status-box" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div id="admin-dashboard" class="admin-dashboard" hidden>
+        <div class="admin-kpi-grid">
+          <div class="card admin-kpi-card">
+            <span class="stat-title" data-i18n="adminTotalUsers">ক্লাউড ইউজার</span>
+            <strong id="admin-kpi-users" class="admin-kpi-val">0</strong>
+            <span id="admin-kpi-folders" class="hint">0 Folders</span>
+          </div>
+          <div class="card admin-kpi-card">
+            <span class="stat-title" data-i18n="adminCloudUsage">স্টোরেজ ব্যবহার</span>
+            <strong id="admin-kpi-storage" class="admin-kpi-val">0 B</strong>
+            <span id="admin-kpi-files" class="hint">0 Files</span>
+          </div>
+          <div class="card admin-kpi-card">
+            <span class="stat-title" data-i18n="adminActiveShares">শেয়ার লিংক</span>
+            <strong id="admin-kpi-shares" class="admin-kpi-val">0</strong>
+            <span id="admin-kpi-uptime" class="hint">Uptime: 0s</span>
+          </div>
+          <div class="card admin-kpi-card">
+            <span class="stat-title" data-i18n="adminServicesStatus">সার্ভার ও AI অবস্থা</span>
+            <strong id="admin-kpi-services" class="admin-kpi-val">--</strong>
+            <span id="admin-kpi-auth" class="hint">--</span>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="card">
+            <h3 data-i18n="adminSiteControls">সাইট কন্ট্রোল ও নোটিশ</h3>
+            <form id="admin-site-form" class="admin-site-form">
+              <label class="online-toggle"><input id="admin-notice-enabled" type="checkbox"><span data-i18n="adminNoticeToggle">সাইটে নোটিশ ব্যানার দেখান</span></label>
+              <div class="admin-two-col">
+                <input id="admin-notice-text" type="text" maxlength="300" placeholder="যেমন: আজ রাত ১০টায় দোকান বন্ধ থাকবে..." data-i18n-placeholder="adminNoticePlaceholder">
+                <select id="admin-notice-tone" class="language-select" aria-label="Notice type">
+                  <option value="info" data-i18n="adminToneInfo">তথ্য (Info)</option>
+                  <option value="success" data-i18n="adminToneSuccess">সুখবর (Success)</option>
+                  <option value="warning" data-i18n="adminToneWarning">সতর্কতা (Warning)</option>
+                </select>
+              </div>
+
+              <label class="online-toggle"><input id="admin-maintenance-enabled" type="checkbox"><span data-i18n="adminMaintenanceToggle">মেইনটেন্যান্স নোটিশ চালু করুন</span></label>
+              <input id="admin-maintenance-msg" type="text" maxlength="300" placeholder="মেইনটেন্যান্স বার্তা (ঐচ্ছিক)" data-i18n-placeholder="adminMaintenancePlaceholder">
+
+              <div class="admin-feature-toggles">
+                <label class="online-toggle"><input id="admin-enable-cloud" type="checkbox"><span data-i18n="adminToggleCloud">ক্লাউড ফাইল আপলোড চালু</span></label>
+                <label class="online-toggle"><input id="admin-enable-ai" type="checkbox"><span data-i18n="adminToggleAi">Jarvis AI চালু</span></label>
+                <label class="online-toggle"><input id="admin-enable-online" type="checkbox"><span data-i18n="adminToggleOnline">অনলাইন পণ্য তালিকা চালু</span></label>
+              </div>
+
+              <div class="admin-two-col">
+                <input id="admin-support-phone" type="text" maxlength="40" placeholder="হেল্পলাইন / সাপোর্ট ফোন" data-i18n-placeholder="adminSupportPhone">
+                <input id="admin-support-email" type="email" maxlength="120" placeholder="সাপোর্ট ইমেইল" data-i18n-placeholder="adminSupportEmail">
+              </div>
+
+              <hr>
+              <h4 class="admin-subhead" data-i18n="adminSubSettingsTitle">সাবস্ক্রিপশন ও পেমেন্ট সেটিং (৭ দিন ফ্রি + ৳২০০/সপ্তাহ)</h4>
+              <label class="online-toggle"><input id="admin-sub-enabled" type="checkbox"><span data-i18n="adminSubToggle">৭ দিন ফ্রি ট্রায়াল ও সাপ্তাহিক পেমেন্ট লক চালু</span></label>
+              <div class="admin-two-col">
+                <label class="admin-field-label"><span data-i18n="adminSubTrialDaysLabel">ফ্রি ট্রায়াল (দিন)</span><input id="admin-sub-trial-days" type="number" min="1" max="30" value="7"></label>
+                <label class="admin-field-label"><span data-i18n="adminSubPriceLabel">সাপ্তাহিক ফি (৳)</span><input id="admin-sub-price" type="number" min="1" max="50000" value="200"></label>
+              </div>
+              <div class="admin-two-col">
+                <input id="admin-sub-bkash" type="text" maxlength="20" placeholder="পেমেন্ট গ্রহণের বিকাশ নম্বর (01XXXXXXXXX)" data-i18n-placeholder="adminSubBkashPlaceholder">
+                <select id="admin-sub-bkash-type" class="language-select" aria-label="bKash Type">
+                  <option value="Personal">bKash Personal</option>
+                  <option value="Merchant">bKash Merchant</option>
+                  <option value="Agent">bKash Agent</option>
+                </select>
+              </div>
+              <div class="admin-two-col">
+                <input id="admin-sub-nagad" type="text" maxlength="20" placeholder="পেমেন্ট গ্রহণের নগদ নম্বর (01XXXXXXXXX)" data-i18n-placeholder="adminSubNagadPlaceholder">
+                <select id="admin-sub-nagad-type" class="language-select" aria-label="Nagad Type">
+                  <option value="Personal">Nagad Personal</option>
+                  <option value="Merchant">Nagad Merchant</option>
+                  <option value="Agent">Nagad Agent</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary" data-i18n="adminSaveSite">সেটিং সেভ করুন</button>
+              <p id="admin-settings-status" class="hint" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="adminBusinessOverview">ব্যবসার সারসংক্ষেপ ও ব্যাকআপ</h3>
+            <div class="admin-biz-summary">
+              <div class="admin-biz-row"><span data-i18n="products">পণ্য তালিকা</span><strong id="admin-biz-products">0</strong></div>
+              <div class="admin-biz-row"><span data-i18n="monthlySales">মাসিক মোট বিক্রি</span><strong id="admin-biz-sales">৳0</strong></div>
+              <div class="admin-biz-row"><span data-i18n="monthlyProfit">মাসিক মোট লাভ</span><strong id="admin-biz-profit">৳0</strong></div>
+              <div class="admin-biz-row"><span data-i18n="totalDue">মোট বাকি</span><strong id="admin-biz-due">৳0</strong></div>
+            </div>
+
+            <div class="admin-lowstock-box">
+              <strong data-i18n="adminLowStock">কম স্টক সতর্কতা (≤ ৫টি)</strong>
+              <div id="admin-low-stock-list" class="hint"></div>
+            </div>
+
+            <div class="admin-backup-actions">
+              <button type="button" id="admin-export-zip-btn" class="btn btn-primary"><i class="fa-solid fa-file-zipper"></i> <span data-i18n="adminExportZip">সম্পূর্ণ প্রজেক্ট ZIP ডাউনলোড</span></button>
+              <button type="button" id="admin-export-backup-btn" class="btn btn-secondary"><i class="fa-solid fa-file-export"></i> <span data-i18n="adminExportBackup">JSON ব্যাকআপ ডাউনলোড</span></button>
+            </div>
+
+            <div id="admin-passcode-change-wrap" class="admin-passcode-box">
+              <hr>
+              <h4 data-i18n="adminChangePassTitle">অ্যাডমিন পাসকোড পরিবর্তন</h4>
+              <form id="admin-passcode-form" class="inline-form">
+                <input id="admin-new-passcode" type="password" minlength="6" maxlength="128" autocomplete="new-password" placeholder="নতুন পাসকোড (কমপক্ষে ৬ অক্ষর)" data-i18n-placeholder="adminSetupPlaceholder" required>
+                <button type="submit" class="btn btn-secondary" data-i18n="adminChangePassBtn">আপডেট</button>
+              </form>
+              <p id="admin-passcode-status" class="hint" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="adminCloudModeration">ক্লাউড স্টোরেজ ও ফাইল মডারেশন</h3>
+          <div id="admin-cloud-users" class="responsive-list"></div>
+          <h4 class="admin-subhead" data-i18n="adminAllFiles">আপলোডকৃত ফাইলসমূহ</h4>
+          <div id="admin-cloud-files" class="responsive-list"></div>
+          <h4 class="admin-subhead" data-i18n="adminShareLinks">সক্রিয় শেয়ার লিংক</h4>
+          <div id="admin-cloud-shares" class="responsive-list"></div>
+        </div>
+
+        <div id="admin-subscriptions-card" class="card">
+          <h3 data-i18n="adminSubDashboardTitle">সাবস্ক্রিপশন ও বিকাশ/নগদ পেমেন্টসমূহ</h3>
+          <div class="admin-kpi-grid" style="margin-bottom:14px">
+            <div class="admin-biz-row"><span data-i18n="adminSubRevenue">মোট আয়</span><strong id="admin-sub-revenue">৳0</strong></div>
+            <div class="admin-biz-row"><span data-i18n="adminSubPaidUsers">সক্রিয় পেইড</span><strong id="admin-sub-paid">0</strong></div>
+            <div class="admin-biz-row"><span data-i18n="adminSubTrialUsers">ফ্রি ট্রায়াল</span><strong id="admin-sub-trial">0</strong></div>
+            <div class="admin-biz-row"><span data-i18n="adminSubExpiredUsers">মেয়াদ শেষ</span><strong id="admin-sub-expired">0</strong></div>
+          </div>
+          <h4 class="admin-subhead" data-i18n="adminSubPaymentsHeading">সাম্প্রতিক বিকাশ ও নগদ পেমেন্ট</h4>
+          <div id="admin-sub-payments-list" class="responsive-list"></div>
+          <h4 class="admin-subhead" data-i18n="adminSubAccountsHeading">সকল ইউজার সাবস্ক্রিপশন</h4>
+          <div id="admin-sub-accounts-list" class="responsive-list"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="adminAuditTitle">অ্যাডমিন অ্যাক্টিভিটি লগ</h3>
+          <div id="admin-audit-list" class="responsive-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="page-head"><h1 data-i18n="settings">সেটিং</h1></div>
+      <div class="card settings-card">
+        <h3 data-i18n="appearanceSettings">চেহারা / Appearance</h3>
+        <label for="theme-select" data-i18n="selectTheme">থিম নির্বাচন করুন</label>
+        <select id="theme-select" class="language-select"><option value="light" data-i18n="lightMode">লাইট মোড</option><option value="dark" data-i18n="darkMode">ডার্ক মোড</option><option value="night" data-i18n="nightMode">নাইট মোড</option></select>
+        <hr>
+        <h3 data-i18n="languageSettings">ভাষা / Language</h3>
+        <label for="language-select" data-i18n="selectLanguage">ভাষা নির্বাচন করুন</label>
+        <select id="language-select" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select>
+        <hr>
+        <h3 data-i18n="businessInfo">ব্যবসার তথ্য</h3>
+        <form id="settings-form" class="settings-form"><input id="business-name" placeholder="ব্যবসার নাম" data-i18n-placeholder="businessName"><input id="business-phone" placeholder="ব্যবসার মোবাইল নম্বর" data-i18n-placeholder="businessMobile"><input id="business-address" placeholder="ঠিকানা" data-i18n-placeholder="address">
+          <hr>
+          <h3 data-i18n="paymentMethodsTitle">পেমেন্ট মেথড (bKash ও Nagad)</h3>
+          <div class="settings-payment-grid">
+            <input id="business-bkash" placeholder="দোকানের বিকাশ নম্বর" data-i18n-placeholder="shopBkashNumber">
+            <select id="business-bkash-type" class="language-select"><option value="Personal" data-i18n="accountPersonal">পার্সোনাল (Personal)</option><option value="Merchant" data-i18n="accountMerchant">মার্চেন্ট (Merchant)</option><option value="Agent" data-i18n="accountAgent">এজেন্ট (Agent)</option></select>
+            <input id="business-nagad" placeholder="দোকানের নগদ নম্বর" data-i18n-placeholder="shopNagadNumber">
+            <select id="business-nagad-type" class="language-select"><option value="Personal" data-i18n="accountPersonal">পার্সোনাল (Personal)</option><option value="Merchant" data-i18n="accountMerchant">মার্চেন্ট (Merchant)</option><option value="Agent" data-i18n="accountAgent">এজেন্ট (Agent)</option></select>
+          </div>
+          <hr>
+          <h3 data-i18n="onlineSettingsTitle">অনলাইন পণ্য তালিকা</h3>
+          <label class="online-toggle"><input id="online-publish-enabled" type="checkbox"><span data-i18n="onlinePublishToggle">আমার পণ্য অনলাইনে দেখান</span></label>
+          <p class="hint" data-i18n="onlinePublishHint">চালু করলে পণ্যের নাম, ছবি, দাম ও স্টক নির্বাচিত জেলার অনলাইন তালিকায় দেখা যাবে।</p>
+          <label for="online-publish-district" data-i18n="selectBusinessDistrict">আপনার ব্যবসার জেলা</label>
+          <select id="online-publish-district" class="language-select" disabled></select>
+          <button class="btn btn-primary" data-i18n="saveSettings">সেটিং সেভ করুন</button>
+        </form>
+        <hr>
+        <h3 data-i18n="phoneNumbers">ফোন নম্বর</h3>
+        <p class="hint" data-i18n="settingsPhoneHint">bKash/Nagad নম্বর আপনার নিজের Firebase ডাটায় রাখা হবে। SMS OTP login/verification চালু করতে Firebase Authentication → Phone সেটিং করতে হবে।</p>
+        <div id="settings-status" class="status-box"></div>
+        <hr>
+        <div class="data-danger-zone">
+          <h3 data-i18n="deleteAllTitle">সব হিসাব ও ডাটা মুছুন</h3>
+          <p class="hint" data-i18n="deleteAllHint">এই অ্যাকাউন্টের পণ্য, বিক্রি, লাভ, বাকি এবং অন্যান্য সংরক্ষিত হিসাব স্থায়ীভাবে মুছে যাবে। Gmail লগইন অ্যাকাউন্ট মুছবে না।</p>
+          <button type="button" id="delete-all-data-btn" class="btn danger" data-i18n="deleteAll">সব ডাটা মুছুন</button>
+          <span id="delete-all-data-status" class="hint" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3 data-i18n="addNewProduct">নতুন পণ্য যোগ করুন</h3>
+    <form id="add-product-form">
+      <label data-i18n="productImage">পণ্যের ছবি:</label><input type="file" id="p-image" accept="image/*">
+      <input type="text" id="p-name" placeholder="পণ্যের নাম" data-i18n-placeholder="productName" required>
+      <input type="text" id="p-category" placeholder="ক্যাটাগরি (যেমন: ইলেকট্রনিক্স)" data-i18n-placeholder="categoryExample" required>
+      <input type="text" id="p-barcode" inputmode="numeric" placeholder="বারকোড নম্বর (ঐচ্ছিক)" data-i18n-placeholder="optionalBarcode">
+      <input type="number" id="p-stock" placeholder="স্টক পরিমাণ" data-i18n-placeholder="stockQuantity" required>
+      <input type="number" id="p-buy-price" placeholder="ক্রয়মূল্য (৳)" data-i18n-placeholder="buyPriceCurrency" required>
+      <input type="number" id="p-sell-price" placeholder="বিক্রয়মূল্য (৳)" data-i18n-placeholder="sellPriceCurrency" required>
+      <div class="modal-actions"><button type="submit" class="btn btn-primary" data-i18n="add">যোগ করুন</button><button type="button" id="close-modal" class="btn btn-secondary" data-i18n="cancel">বাতিল</button></div>
+    </form>
+  </div>
+</div>
+<div id="cloud-preview-modal" class="modal">
+  <div class="modal-content cloud-preview-content">
+    <div class="cloud-preview-head">
+      <h3 id="cloud-preview-name" style="margin:0;overflow-wrap:anywhere;"></h3>
+      <button type="button" id="cloud-close-preview" class="btn btn-secondary" data-i18n="cloudClose">বন্ধ করুন</button>
+    </div>
+    <div id="cloud-preview-body" class="cloud-preview-body"></div>
+  </div>
+</div>
+<div id="sell-payment-modal" class="modal">
+  <div class="modal-content sell-modal-content">
+    <h3 data-i18n="sellModalTitle">বিক্রি ও পেমেন্ট মেথড</h3>
+    <form id="sell-payment-form">
+      <div class="sell-product-banner">
+        <strong id="sell-product-name"></strong>
+        <span id="sell-product-meta" class="hint"></span>
+      </div>
+      <div class="sell-qty-row">
+        <label for="sell-qty" data-i18n="quantity">পরিমাণ</label>
+        <input type="number" id="sell-qty" min="1" step="1" value="1" required>
+        <strong id="sell-total-display" class="sell-total-display">৳0</strong>
+      </div>
+      <label data-i18n="paymentMethod">পেমেন্ট মেথড নির্বাচন করুন:</label>
+      <div class="sell-method-grid" id="sell-method-grid">
+        <button type="button" class="sell-method-btn active" data-method="cash"><i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="payCash">নগদ (Cash)</span></button>
+        <button type="button" class="sell-method-btn is-bkash" data-method="bkash"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="payBkash">বিকাশ (bKash)</span></button>
+        <button type="button" class="sell-method-btn is-nagad" data-method="nagad"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="payNagad">নগদ (Nagad)</span></button>
+        <button type="button" class="sell-method-btn is-due" data-method="due"><i class="fa-solid fa-book"></i> <span data-i18n="payDue">বাকি (Due)</span></button>
+      </div>
+      <div id="sell-wallet-box" class="sell-wallet-box" hidden>
+        <div class="sell-shop-wallet">
+          <span id="sell-shop-wallet-label"></span>
+          <button type="button" id="sell-copy-wallet-btn" class="jarvis-copy-btn" data-i18n="copyNumber" hidden>কপি</button>
+        </div>
+        <input type="text" id="sell-wallet-phone" placeholder="কাস্টমারের বিকাশ/নগদ নম্বর (ঐচ্ছিক)" data-i18n-placeholder="customerWalletPhone">
+        <input type="text" id="sell-trx-id" placeholder="Transaction ID / TrxID (ঐচ্ছিক)" data-i18n-placeholder="trxIdPlaceholder">
+      </div>
+      <div id="sell-due-box" class="sell-wallet-box" hidden>
+        <input type="text" id="sell-due-name" placeholder="কাস্টমারের নাম" data-i18n-placeholder="customerName">
+        <input type="text" id="sell-due-phone" placeholder="মোবাইল নম্বর" data-i18n-placeholder="mobile">
+      </div>
+      <div class="modal-actions">
+        <button type="submit" id="sell-confirm-btn" class="btn btn-primary" data-i18n="confirmSale">বিক্রি সম্পন্ন করুন</button>
+        <button type="button" id="sell-cancel-btn" class="btn btn-secondary" data-i18n="cancel">বাতিল</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="auth-modal" class="modal">
+  <div class="modal-content auth-modal-content">
+    <div class="auth-modal-head">
+      <h3 data-i18n="authModalTitle">অ্যাকাউন্ট লগইন</h3>
+      <button type="button" id="auth-modal-close-btn" class="small-btn btn-secondary" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="hint" data-i18n="authModalSubtitle">আপনার ইমেইল বা মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+    <button type="button" id="modal-google-login-btn" class="btn btn-secondary auth-google-btn">
+      <i class="fa-brands fa-google"></i> <span data-i18n="loginGoogleOption">Google (Gmail) দিয়ে লগইন</span>
+    </button>
+    <div class="auth-divider"><span data-i18n="orDivider">অথবা</span></div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="auth-tab-login" class="auth-tab active" data-auth-tab="login" data-i18n="authTabLogin">লগইন</button>
+      <button type="button" id="auth-tab-register" class="auth-tab" data-auth-tab="register" data-i18n="authTabRegister">নতুন অ্যাকাউন্ট</button>
+    </div>
+    <form id="ws-login-form" class="auth-form">
+      <input id="ws-login-id" type="text" maxlength="120" autocomplete="username" placeholder="ইমেইল বা মোবাইল নম্বর" data-i18n-placeholder="authIdentifierPlaceholder" required>
+      <input id="ws-login-pass" type="password" minlength="6" maxlength="128" autocomplete="current-password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" data-i18n-placeholder="authPasswordPlaceholder" required>
+      <button type="submit" id="ws-login-submit" class="btn btn-primary" data-i18n="authLoginSubmit">লগইন করুন</button>
+    </form>
+    <form id="ws-register-form" class="auth-form" hidden>
+      <input id="ws-reg-name" type="text" maxlength="80" autocomplete="name" placeholder="আপনার নাম / দোকানের নাম" data-i18n-placeholder="authNamePlaceholder" required>
+      <input id="ws-reg-id" type="text" maxlength="120" autocomplete="username" placeholder="ইমেইল বা মোবাইল নম্বর" data-i18n-placeholder="authIdentifierPlaceholder" required>
+      <input id="ws-reg-pass" type="password" minlength="6" maxlength="128" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" data-i18n-placeholder="authNewPasswordPlaceholder" required>
+      <button type="submit" id="ws-reg-submit" class="btn btn-primary" data-i18n="authRegisterSubmit">অ্যাকাউন্ট তৈরি ও লগইন</button>
+    </form>
+    <p id="ws-auth-error" class="status-box" role="status" aria-live="polite" hidden></p>
+  </div>
+</div>
+<div id="auth-help-modal" class="modal">
+  <div class="modal-content auth-help-modal-content">
+    <h3 id="auth-help-title" data-i18n="authHelpTitle">লগইন সহায়তা</h3>
+    <p id="auth-help-message" class="hint"></p>
+    <div id="auth-help-domain-box" class="sell-wallet-box" hidden>
+      <div class="sell-shop-wallet">
+        <code id="auth-help-domain-code"></code>
+        <button type="button" id="auth-copy-domain-btn" class="jarvis-copy-btn" data-i18n="copyDomain">ডোমেইন কপি</button>
+      </div>
+      <ol id="auth-help-steps" class="auth-help-steps"></ol>
+      <a id="auth-console-link" class="btn btn-secondary" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> <span data-i18n="openFirebaseConsole">Firebase Console খুলুন</span></a>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="auth-retry-popup-btn" class="btn btn-primary"><i class="fa-brands fa-google"></i> <span data-i18n="retryLogin">আবার লগইন</span></button>
+      <button type="button" id="auth-retry-redirect-btn" class="btn btn-secondary" hidden><i class="fa-solid fa-arrow-right-to-bracket"></i> <span data-i18n="redirectLogin">রিডাইরেক্ট লগইন</span></button>
+      <button type="button" id="auth-help-close-btn" class="btn btn-secondary" data-i18n="cloudClose">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+<div id="app-dialog-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
+  <div class="modal-content app-dialog-content">
+    <h3 id="app-dialog-title">নিশ্চিত করুন</h3>
+    <p id="app-dialog-message" class="hint"></p>
+    <form id="app-dialog-form">
+      <input id="app-dialog-input" type="text" autocomplete="off" hidden>
+      <div class="modal-actions">
+        <button type="button" id="app-dialog-cancel" class="btn btn-secondary" data-i18n="cancel">বাতিল</button>
+        <button type="submit" id="app-dialog-confirm" class="btn btn-primary" data-i18n="confirmAction">নিশ্চিত করুন</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="sub-pay-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+  <div class="modal-content sub-modal-content">
+    <div class="auth-modal-head">
+      <h3 id="sub-modal-title" data-i18n="subModalTitle">সাবস্ক্রিপশন ও পেমেন্ট</h3>
+      <button type="button" id="sub-modal-close" class="jarvis-copy-btn">✕</button>
+    </div>
+    <div class="sub-plan-banner">
+      <strong data-i18n="subPlanHeadline">৭ দিন সম্পূর্ণ ফ্রি ট্রায়াল · তারপর প্রতি সপ্তাহ (৭ দিন) ৳২০০</strong>
+      <p id="sub-modal-status-text" class="hint" style="margin:4px 0 0"></p>
+    </div>
+    <div class="sub-method-tabs" role="tablist">
+      <button type="button" id="sub-method-bkash" class="sell-method-btn is-bkash active" data-sub-method="bkash"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="payBkash">বিকাশ (bKash)</span></button>
+      <button type="button" id="sub-method-nagad" class="sell-method-btn is-nagad" data-sub-method="nagad"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="payNagad">নগদ (Nagad)</span></button>
+    </div>
+    <div class="sell-wallet-box">
+      <div class="sell-shop-wallet">
+        <span id="sub-receiver-label"></span>
+        <button type="button" id="sub-copy-receiver-btn" class="jarvis-copy-btn" data-i18n="copyNumber" hidden>কপি</button>
+      </div>
+      <span class="hint" style="margin:0" data-i18n="subPayInstruction">উপরের নম্বরে Send Money / Payment করে নিচে আপনার নম্বর ও TrxID দিলে অ্যাপ অটোমেটিক চালু হবে।</span>
+    </div>
+    <form id="sub-pay-form" class="auth-form">
+      <label class="admin-field-label"><span data-i18n="subSelectWeeks">প্যাকেজ মেয়াদ</span>
+        <select id="sub-weeks-select" class="language-select">
+          <option value="1">১ সপ্তাহ (৭ দিন) — ৳২০০</option>
+          <option value="2">২ সপ্তাহ (১৪ দিন) — ৳৪০০</option>
+          <option value="4">৪ সপ্তাহ (২৮ দিন) — ৳৮০০</option>
+        </select>
+      </label>
+      <input id="sub-sender-phone" type="tel" maxlength="15" autocomplete="tel" placeholder="আপনার বিকাশ/নগদ নম্বর (01XXXXXXXXX)" data-i18n-placeholder="subSenderPlaceholder" required>
+      <input id="sub-trx-id" type="text" maxlength="24" autocomplete="off" placeholder="Transaction ID (TrxID যেমন: BKA9X7Y2K1)" data-i18n-placeholder="subTrxPlaceholder" required>
+      <p id="sub-pay-error" class="hint" style="color:#dc5558;margin:0" hidden></p>
+      <button type="submit" id="sub-pay-submit" class="btn btn-primary" data-i18n="subPaySubmitBtn">পেমেন্ট নিশ্চিত ও অটো-চালু করুন</button>
+    </form>
+    <div id="sub-locked-actions" class="sub-locked-actions" hidden>
+      <button type="button" id="sub-switch-account-btn" class="btn btn-secondary" data-i18n="logout">লগআউট</button>
+      <button type="button" id="sub-open-admin-btn" class="btn btn-secondary" data-i18n="adminMenu">অ্যাডমিন প্যানেল</button>
+    </div>
+    <div id="sub-history-wrap" class="sub-history-wrap" hidden>
+      <h4 data-i18n="subHistoryTitle">আমার পেমেন্ট হিস্ট্রি</h4>
+      <div id="sub-history-list" class="sub-history-list"></div>
+    </div>
+  </div>
+</div>
+<!-- JARVIS Security Timer Banner -->
+<div id="jarvis-timer-banner" class="jarvis-timer-banner" role="status" aria-live="polite" hidden>
+  <i class="fa-solid fa-shield-halved"></i>
+  <span id="jarvis-timer-text" class="jarvis-timer-text"></span>
+  <button type="button" id="jarvis-timer-cancel-btn" class="jarvis-timer-cancel-btn" data-i18n="jarvisCancelTimer">বাতিল করুন</button>
+</div>
+
+<!-- JARVIS Floating HUD Launcher -->
+<button type="button" id="jarvis-hud-launcher" class="jarvis-hud-launcher" data-state="idle" aria-label="Open JARVIS AI HUD (Ctrl+J)" title="JARVIS AI (Ctrl+J)">
+  <span class="jarvis-mini-orb" aria-hidden="true"></span>
+  <span class="jarvis-launcher-label">JARVIS</span>
+</button>
+
+<!-- JARVIS Futuristic HUD Command Center Overlay -->
+<div id="jarvis-hud-overlay" class="jarvis-hud-overlay" data-state="idle" role="dialog" aria-modal="true" aria-labelledby="jarvis-hud-title" hidden>
+  <div class="jarvis-hud-panel">
+    <header class="jarvis-hud-header">
+      <div class="jarvis-hud-brand">
+        <span class="jarvis-hud-emblem" aria-hidden="true"><i class="fa-solid fa-atom"></i></span>
+        <div>
+          <h2 id="jarvis-hud-title" data-i18n="jarvisHudTitle">JARVIS AI কমান্ড সেন্টার</h2>
+          <p class="jarvis-hud-subtitle" data-i18n="jarvisHudSubtitle">ভয়েস ও টেক্সটে সেরা বিজনেস হাব পরিচালনা করুন</p>
+        </div>
+        <span class="jarvis-hud-status-pill" id="jarvis-hud-status-pill">
+          <span class="jarvis-status-dot" aria-hidden="true"></span>
+          <span id="jarvis-hud-status-text" data-i18n="jarvisStateIdle">প্রস্তুত</span>
+        </span>
+      </div>
+      <div class="jarvis-hud-toolbar">
+        <select id="jarvis-hud-lang-select" class="jarvis-hud-select" aria-label="Speech Recognition Language">
+          <option value="bn-BD">বাংলা (bn-BD)</option>
+          <option value="en-US">English (en-US)</option>
+        </select>
+        <button type="button" id="jarvis-hud-always-btn" class="jarvis-hud-tool-btn" aria-pressed="false" title="Always-On Background Standby & Wake Word">
+          <i class="fa-solid fa-satellite-dish"></i> <span data-i18n="jarvisAlwaysOnOff">সবসময় অ্যাক্টিভ</span>
+        </button>
+        <button type="button" id="jarvis-hud-pip-btn" class="jarvis-hud-tool-btn" aria-pressed="false" title="Floating Always-On-Top Window (Outside App)">
+          <i class="fa-solid fa-up-right-from-square"></i> <span data-i18n="jarvisPipBtn">ভাসমান উইন্ডো</span>
+        </button>
+        <button type="button" id="jarvis-hud-camera-btn" class="jarvis-hud-tool-btn" aria-pressed="false" title="Camera Access (PC / Mobile)">
+          <i class="fa-solid fa-camera"></i> <span data-i18n="jarvisCameraBtn">ক্যামেরা</span>
+        </button>
+        <button type="button" id="jarvis-hud-screen-btn" class="jarvis-hud-tool-btn" aria-pressed="false" title="PC Screen Share / Mobile Screen Capture">
+          <i class="fa-solid fa-desktop"></i> <span data-i18n="jarvisScreenBtn">স্ক্রিন</span>
+        </button>
+        <button type="button" id="jarvis-hud-search-btn" class="jarvis-hud-tool-btn is-active" aria-pressed="true" title="Web Search">
+          <i class="fa-solid fa-globe"></i>
+        </button>
+        <button type="button" id="jarvis-hud-voice-btn" class="jarvis-hud-tool-btn" aria-pressed="false" title="Voice Reply">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="jarvisVoiceOff">ভয়েস বন্ধ</span>
+        </button>
+        <button type="button" id="jarvis-hud-clear-btn" class="jarvis-hud-tool-btn" title="Clear Chat">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button type="button" id="jarvis-hud-close-btn" class="jarvis-hud-tool-btn is-close" aria-label="Close HUD">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="jarvis-hud-grid">
+      <aside class="jarvis-hud-core-col">
+        <div class="jarvis-orb-stage">
+          <div id="jarvis-orb" class="jarvis-orb" data-state="idle">
+            <span class="jarvis-orb-halo" aria-hidden="true"></span>
+            <span class="jarvis-orb-ring ring-outer" aria-hidden="true"></span>
+            <span class="jarvis-orb-ring ring-mid" aria-hidden="true"></span>
+            <span class="jarvis-orb-ring ring-inner" aria-hidden="true"></span>
+            <button type="button" id="jarvis-orb-btn" class="jarvis-orb-core" aria-label="Toggle Voice Command">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="jarvis-hud-vision-dock" class="jarvis-vision-dock is-hud" hidden>
+          <div class="jarvis-vision-head">
+            <span id="jarvis-hud-vision-label" class="jarvis-vision-label" data-i18n="jarvisVisionFeedLabel">লাইভ ভিশন ফিড</span>
+            <div class="jarvis-vision-actions">
+              <button type="button" id="jarvis-hud-cam-flip-btn" class="jarvis-hud-tool-btn" hidden title="Switch Camera"><i class="fa-solid fa-camera-rotate"></i></button>
+              <button type="button" id="jarvis-hud-vision-snap-btn" class="jarvis-hud-tool-btn is-active" title="Capture & Analyze"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="jarvisVisionSnapBtn">বিশ্লেষণ</span></button>
+              <button type="button" id="jarvis-hud-vision-stop-btn" class="jarvis-hud-tool-btn is-close" title="Stop"><i class="fa-solid fa-stop"></i></button>
+            </div>
+          </div>
+          <video id="jarvis-hud-vision-video" class="jarvis-vision-video" autoplay muted playsinline></video>
+        </div>
+
+        <div class="jarvis-hud-block">
+          <div class="jarvis-block-title" data-i18n="jarvisTranscriptLabel">লাইভ ভয়েস ট্রান্সক্রিপশন</div>
+          <div id="jarvis-live-transcript" class="jarvis-live-transcript is-placeholder" aria-live="polite" data-i18n="jarvisTranscriptPlaceholder">মাইক বাটনে চাপ দিয়ে বাংলা, বাংলিশ বা ইংরেজিতে বলুন...</div>
+        </div>
+
+        <div class="jarvis-hud-block jarvis-action-block">
+          <div class="jarvis-block-title" data-i18n="jarvisActionLogTitle">অ্যাকশন এক্সিকিউশন লগ</div>
+          <div id="jarvis-action-log" class="jarvis-action-log"></div>
+        </div>
+      </aside>
+
+      <section class="jarvis-hud-stream-col">
+        <div id="jarvis-hud-metrics" class="jarvis-hud-metrics"></div>
+        <div id="jarvis-hud-chips" class="jarvis-hud-chips"></div>
+        <div id="jarvis-hud-messages" class="jarvis-hud-messages" aria-live="polite"></div>
+
+        <div id="jarvis-hud-file-chip" class="jarvis-hud-file-chip" hidden>
+          <i class="fa-solid fa-image"></i>
+          <span id="jarvis-hud-file-name"></span>
+          <button type="button" id="jarvis-hud-file-remove" class="jarvis-copy-btn" aria-label="Remove attachment">✕</button>
+        </div>
+
+        <form id="jarvis-hud-form" class="jarvis-hud-form">
+          <button type="button" id="jarvis-hud-attach-btn" class="jarvis-hud-icon-btn" title="Attach file or receipt">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+          <input id="jarvis-hud-input" type="text" maxlength="4000" autocomplete="off" placeholder="Jarvis-কে বলুন বা লিখুন (যেমন: মাউস যোগ করো / করিমের বাকি দেখাও)..." data-i18n-placeholder="jarvisPlaceholder">
+          <button type="button" id="jarvis-hud-mic-btn" class="jarvis-hud-icon-btn is-mic" title="Voice Input (bn-BD / en-US)">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <button type="submit" id="jarvis-hud-send-btn" class="jarvis-hud-send-btn">
+            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="jarvisSend">পাঠান</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- JARVIS Screen Lock Overlay -->
+<div id="jarvis-lock-overlay" class="jarvis-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="jarvis-lock-title" hidden>
+  <div class="jarvis-lock-card">
+    <div class="jarvis-lock-icon"><i class="fa-solid fa-lock"></i></div>
+    <h2 id="jarvis-lock-title" data-i18n="jarvisLockScreenTitle">ওয়ার্কস্পেস স্ক্রিন লকড</h2>
+    <p id="jarvis-lock-business" class="jarvis-lock-business">সেরা বিজনেস হাব</p>
+    <div id="jarvis-lock-clock" class="jarvis-lock-clock">00:00:00</div>
+    <div class="jarvis-lock-actions">
+      <button type="button" id="jarvis-unlock-btn" class="jarvis-hud-send-btn"><i class="fa-solid fa-unlock"></i> <span data-i18n="jarvisUnlockBtn">ওয়ার্কস্পেস আনলক করুন</span></button>
+      <button type="button" id="jarvis-lock-logout-btn" class="jarvis-hud-tool-btn" data-i18n="logout">লগআউট</button>
+    </div>
+  </div>
+</div>
+
+<div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+<div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden></div>
+<script src="pwa.js" defer></script>
+<script src="jarvis-assistant.js" defer></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
